@@ -3,6 +3,7 @@
 local metas = {}
 
 ---@class pYdata.TechnologyPrototype:pYdata.AnyPrototype,data.TechnologyPrototype
+---if icons field is a string instead of a table, calls create_icons
 ---@operator call(string|pYdata.TechnologyPrototype|data.TechnologyPrototype): pYdata.TechnologyPrototype
 ---@field public standardize fun(self: pYdata.TechnologyPrototype): pYdata.TechnologyPrototype
 ---@field public add_prereq fun(self: pYdata.TechnologyPrototype, prereq_technology_name: data.TechnologyID): pYdata.TechnologyPrototype, boolean
@@ -13,7 +14,7 @@ local metas = {}
 ---wraps the given icon with the border taken from the same mod (graphics/technology/border.png)  
 ---strips any numbers from the end of the mod name  
 ---scales the icon to the prototype's icon_size or 128  
----if you want to adjust the icon manually, pass an empty sprite as the path and the icon as the second argument
+---if icons is a string instead of a table, uses it as the icon path
 ---@field public create_icons fun(self: pYdata.TechnologyPrototype, icon_path: string?, ...: data.IconData): pYdata.TechnologyPrototype
 TECHNOLOGY = setmetatable(data.raw.technology, {
     __call = function(self, technology)
