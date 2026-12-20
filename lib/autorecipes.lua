@@ -303,7 +303,7 @@ py.autorecipes = function(params)
             local scale = (data.raw.recipe[recipe_name].icons[1]--[[@cast -?]].scale or .5) / 2
             table.insert(
                 data.raw.recipe[recipe_name].icons,
-                {icon = "__pyalienlifegraphics__/graphics/icons/" .. i .. ".png", scale = scale, shift = {36 * scale, 36 * scale}, floating = true}
+                {icon = "__pypostprocessing__/graphics/icons/" .. i .. ".png", scale = scale, shift = {36 * scale, 36 * scale}, floating = true}
             )
         elseif tier.icon then
             data.raw.recipe[recipe_name].icon = tier.icon
