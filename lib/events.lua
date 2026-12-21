@@ -32,7 +32,7 @@ py.events = {
             defines.events.script_raised_built,
             defines.events.on_space_platform_built_entity,
             defines.events.on_tower_planted_seed,
-            defines.events.on_biter_base_built
+            defines.events.on_biter_base_built,
         }
     end,
     --- Called after the results of an entity being mined are collected just before the entity is destroyed. [...]
@@ -43,7 +43,7 @@ py.events = {
             defines.events.on_entity_died,
             defines.events.script_raised_destroy,
             defines.events.on_space_platform_mined_entity,
-            defines.events.on_tower_mined_plant
+            defines.events.on_tower_mined_plant,
         }
     end,
     --- Called after a tile is built.
@@ -63,12 +63,12 @@ py.events = {
     end,
     on_gui_opened = function()
         return {
-            defines.events.on_gui_opened
+            defines.events.on_gui_opened,
         }
     end,
     on_gui_click = function()
         return {
-            defines.events.on_gui_click
+            defines.events.on_gui_click,
         }
     end,
     --- Called for on_init and on_configuration_changed
@@ -78,7 +78,7 @@ py.events = {
     --- Custom event for when a player clicks on an entity
     on_entity_clicked = function()
         return "open-gui"
-    end
+    end,
 }
 
 ---Conditionally runs the given event based on if the player is not present within ignored_players
@@ -110,8 +110,8 @@ local function set_ignore_click(f)
 end
 
 
----Drop-in replacement for script.on_event however it supports multiple handlers per event  
----You can also use 'on_built' 'on_destroyed' and 'on_init' as shortcuts for multiple events.  
+---Drop-in replacement for script.on_event however it supports multiple handlers per event
+---You can also use 'on_built' 'on_destroyed' and 'on_init' as shortcuts for multiple events.
 ---Remember to call py.finalize_events() after all events are declared
 ---@param event LuaEventType|LuaEventType[]
 ---@param f function
@@ -148,12 +148,12 @@ py.finalize_events = function()
     for event, functions in pairs(events) do
         local f = one_function_from_many(functions)
         if type(event) == "number" then
-            script.on_nth_tick(event--[[@as MapTick]], f)
+            script.on_nth_tick(event --[[@as MapTick]], f)
         elseif event == py.events.on_init() then
             script.on_init(f)
             script.on_configuration_changed(f)
         else
-            script.on_event((tonumber(event) or event)--[[@as LuaEventType]], f)
+            script.on_event((tonumber(event) or event) --[[@as LuaEventType]], f)
         end
         i = i + 1
     end
@@ -171,7 +171,7 @@ _G.gui_events = {
     [defines.events.on_gui_value_changed] = {},
     [defines.events.on_gui_location_changed] = {},
     [defines.events.on_gui_selected_tab_changed] = {},
-    [defines.events.on_gui_switch_state_changed] = {}
+    [defines.events.on_gui_switch_state_changed] = {},
 }
 local function process_gui_event(event)
     if event.element and event.element.valid then
@@ -253,7 +253,7 @@ end
 
 py.on_event(defines.events.on_tick, function(event)
     -- on_nth_tick
-    local tick = event.tick--[[@as int]]
+    local tick = event.tick --[[@as int]]
     if not on_nth_tick_init then
         remote.call("on_nth_tick", "add", function_list)
         on_nth_tick_init = true

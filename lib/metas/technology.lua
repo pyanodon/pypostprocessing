@@ -6,7 +6,7 @@ local metas = {}
 
 local metatable = {
     __index = function(self, index) return metas[index] or self.prototype[index] end,
-    __newindex = function(self, index, value) self.prototype[index] = value end
+    __newindex = function(self, index, value) self.prototype[index] = value end,
 }
 
 ---@class pYdata.TechnologyPrototype:pYdata.AnyPrototype,data.TechnologyPrototype
@@ -19,9 +19,9 @@ local metatable = {
 ---@field public replace_prereq fun(self: pYdata.TechnologyPrototype, old: data.TechnologyID, new: data.TechnologyID): pYdata.TechnologyPrototype, boolean
 ---@field public remove_pack fun(self: pYdata.TechnologyPrototype, science_pack_name: data.ItemID): pYdata.TechnologyPrototype, boolean
 ---@field public add_pack fun(self: pYdata.TechnologyPrototype, science_pack_name: data.ItemID): pYdata.TechnologyPrototype, boolean
----wraps the given icon with the border taken from the same mod (graphics/technology/border.png)  
----strips any numbers from the end of the mod name  
----scales the icon to the prototype's icon_size or 128  
+---wraps the given icon with the border taken from the same mod (graphics/technology/border.png)
+---strips any numbers from the end of the mod name
+---scales the icon to the prototype's icon_size or 128
 ---if icons is a string instead of a table, uses it as the icon path
 ---@field public create_icons fun(self: pYdata.TechnologyPrototype, icon_path: string?, ...: data.IconData): pYdata.TechnologyPrototype
 TECHNOLOGY = setmetatable({}, {
@@ -40,24 +40,24 @@ TECHNOLOGY = setmetatable({}, {
                 log.warning("overwriting existing technology: " .. object.name .. " at " .. callsite)
             end
             object.type = "technology"
-            data:extend {object}
+            data:extend{object}
             return setmetatable({prototype = object}, metatable):standardize()
         end
     end,
     __index = function(self, name)
         if data.raw.technology[name] then return TECHNOLOGY(name) end
         return nil
-    end
+    end,
 })
 
-metas.create_icons = function(self, icon_path,  ...)
+metas.create_icons = function(self, icon_path, ...)
     local icon_size = self.icon_size or 128
     if type(self.icons) == "string" then icon_path = self.icons end
     if not icon_path then error("provide a icon path for " .. self.name) end
     local base_mod = string.gsub(icon_path, "%d*__/.*", "__")
     self.icons = {
         {icon = base_mod .. "/graphics/technology/border.png", icon_size = 128},
-        {icon = icon_path, icon_size = icon_size, scale = 0.7 * 128 / icon_size},
+        {icon = icon_path,                                     icon_size = icon_size, scale = 0.7 * 128 / icon_size},
     }
     for _, icon in pairs{...} do
         table.insert(self.icons, icon)
@@ -67,7 +67,7 @@ metas.create_icons = function(self, icon_path,  ...)
 end
 
 metas.standardize = function(self)
- ---@diagnostic disable-next-line: assign-type-mismatch
+    ---@diagnostic disable-next-line: assign-type-mismatch
     if not self.unit and not self.research_trigger then self.unit = {ingredients = {}} end
 
     self.prerequisites = self.prerequisites or {}
@@ -100,10 +100,10 @@ metas.remove_prereq = function(self, prereq_technology_name)
     self.prerequisites = self.prerequisites or {}
 
     for i, prereq in pairs(self.prerequisites) do
-      if prereq == prereq_technology_name then
-        table.remove(self.prerequisites, i)
-        return self, true -- remove prereq succeeds
-      end
+        if prereq == prereq_technology_name then
+            table.remove(self.prerequisites, i)
+            return self, true -- remove prereq succeeds
+        end
     end
 
     return self, false -- remove prereq fails
@@ -115,7 +115,7 @@ metas.replace_prereq = function(self, old, new)
     if success then
         return self:add_prereq(new) -- conditional on success of add_prereq
     else
-        return self, false -- DNE, do not add
+        return self, false          -- DNE, do not add
     end
 end
 

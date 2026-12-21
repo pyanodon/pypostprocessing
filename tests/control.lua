@@ -5,7 +5,7 @@ local function test_localised_strings()
         if not recipe.hidden then table.insert(localised_strings, recipe.localised_name) end
     end
     local excluded_types = {}
-    for _, category in pairs {"item", "fluid", "entity"} do
+    for _, category in pairs{"item", "fluid", "entity"} do
         for _, item in pairs(prototypes[category]) do
             if not excluded_types[item.type] and not item.hidden then table.insert(localised_strings, item.localised_name) end
         end
@@ -38,7 +38,7 @@ local helper = require("scenario-helper")
 
 commands.add_command("pytest", "", function(param)
     local beacons = helper.create_speed_beacons()
-    
+
     for _, test in pairs(tests) do
         local name, result = test()
 
@@ -49,7 +49,7 @@ commands.add_command("pytest", "", function(param)
         end
     end
 
-    for _,beacon in pairs(beacons) do
+    for _, beacon in pairs(beacons) do
         beacon.destroy()
     end
 end)

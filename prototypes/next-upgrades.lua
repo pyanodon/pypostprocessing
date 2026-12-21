@@ -59,7 +59,7 @@ for category_name, category in py.iter_prototype_categories("entity") do
         if prototype.next_upgrade then goto continue end
         if not can_be_upgraded(prototype) then goto continue end
 
-        local next_upgrade = category[next_tier(name, category)]--[[@as data.EntityPrototype]]
+        local next_upgrade = category[next_tier(name, category)] --[[@as data.EntityPrototype]]
         if not can_be_upgraded(next_upgrade) then goto continue end
 
         if next_upgrade.fast_replaceable_group ~= prototype.fast_replaceable_group then goto continue end

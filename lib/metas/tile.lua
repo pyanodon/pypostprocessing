@@ -6,7 +6,7 @@ local metas = {}
 
 local metatable = {
     __index = function(self, index) return metas[index] or self.prototype[index] end,
-    __newindex = function(self, index, value) self.prototype[index] = value end
+    __newindex = function(self, index, value) self.prototype[index] = value end,
 }
 
 ---@class pYdata.TilePrototype:pYdata.AnyPrototype,data.TilePrototype
@@ -28,14 +28,14 @@ TILE = setmetatable({}, {
                 log.warning("overwriting existing tile: " .. object.name .. " at " .. callsite)
             end
             object.type = "tile"
-            data:extend {object}
+            data:extend{object}
             return setmetatable({prototype = object}, metatable)
         end
     end,
     __index = function(self, name)
         if data.raw.tile[name] then return TILE(name) end
         return nil
-    end
+    end,
 })
 
 return metas

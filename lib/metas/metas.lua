@@ -6,7 +6,7 @@ local lib = {
     entity = require "entity",
     item = require "item",
     fluid = require "fluid",
-    tile = require "tile"
+    tile = require "tile",
 }
 
 ---@class pYdata.AnyPrototype:data.AnyPrototype

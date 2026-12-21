@@ -2,7 +2,7 @@
 ---@param generator LuaRandomGenerator
 ---@return LuaRandomGenerator
 py.reseed = function(generator)
-    return game.create_random_generator(generator(341, 2147483647)--[[@as int]])
+    return game.create_random_generator(generator(341, 2147483647) --[[@as int]])
 end
 
 ---Sets a noise constant which can be accessed inside a named_noise_expression. WARNING: Prone to floating point inaccuracies, don't use this to transfer worldgen seeds.
@@ -12,7 +12,7 @@ end
 py.set_noise_constant = function(i, surface, data)
     local mgs = surface.map_gen_settings
     mgs.autoplace_controls = mgs.autoplace_controls or {}
-    mgs.autoplace_controls["py-autoplace-control-" .. i] = mgs.autoplace_controls["py-autoplace-control-" .. i] or {}--[[@as AutoplaceControl]]
+    mgs.autoplace_controls["py-autoplace-control-" .. i] = mgs.autoplace_controls["py-autoplace-control-" .. i] or {} --[[@as AutoplaceControl]]
     mgs.autoplace_controls["py-autoplace-control-" .. i].richness = data
     surface.map_gen_settings = mgs
 end

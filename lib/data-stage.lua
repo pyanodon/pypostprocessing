@@ -21,7 +21,7 @@ py.empty_image = function()
         filename = "__pypostprocessing__/empty.png",
         size = 1,
         priority = "high",
-        line_length = 1
+        line_length = 1,
     }
 end
 
@@ -39,8 +39,8 @@ py.add_to_description = function(prototype, name, value)
     ---@cast value LocalisedString?
     prototype.custom_tooltip_fields = prototype.custom_tooltip_fields or {}
     prototype.custom_tooltip_fields[#prototype.custom_tooltip_fields + 1] = {
-      name = name or "",
-      value = value
+        name = name or "",
+        value = value,
     }
 end
 
@@ -118,7 +118,7 @@ end
 ---@return number
 function py.farm_speed_derived(this_module_slots, base_entity_name, base_module_bonus, this_module_bonus)
     local mk1 = data.raw["assembling-machine"][base_entity_name]
-    local base_module_slots = mk1.module_slots--[[@as data.ItemStackIndex]]
+    local base_module_slots = mk1.module_slots --[[@as data.ItemStackIndex]]
 
     -- This could be simplified but it's more legible this way
     base_module_bonus = base_module_bonus or 1
@@ -154,8 +154,8 @@ function py.composite_icon(base_prototype_string, child_top_left, child_top_righ
     shift = shift or 10
 
     local function get_prototype_icon(prototype_string)
-        local keys = { "fluid", "item", "recipe", "module" }
-        
+        local keys = {"fluid", "item", "recipe", "module"}
+
         for _, key in pairs(keys)
         do
             local prototype = data.raw[key][prototype_string]
@@ -167,7 +167,7 @@ function py.composite_icon(base_prototype_string, child_top_left, child_top_righ
                 elseif prototype.icons
                 then
                     -- the array index starts at 1 instead of 0 in Lua
-                    return prototype, prototype.icons[1]--[[@cast -?]].icon
+                    return prototype, prototype.icons[1] --[[@cast -?]].icon
                 end
             end
         end
@@ -182,8 +182,8 @@ function py.composite_icon(base_prototype_string, child_top_left, child_top_righ
     local icons = {
         {
             icon = base_prototype_icon,
-            icon_size = (base_prototype.icon_size or 64)
-        }
+            icon_size = (base_prototype.icon_size or 64),
+        },
     }
 
     -- Add the icons in the four corners around the base icon, if present.
@@ -203,7 +203,7 @@ function py.composite_icon(base_prototype_string, child_top_left, child_top_righ
             shift = tuple.offset,
             scale = 32 / child_prototype_icon_size * shadow_scale,
             tint = {r = 0, g = 0, b = 0, a = shadow_alpha},
-            floating = true
+            floating = true,
         })
         -- ...then add the icon itself
         table.insert(icons, {
@@ -213,7 +213,7 @@ function py.composite_icon(base_prototype_string, child_top_left, child_top_righ
             scale = 32 / child_prototype_icon_size * child_scale,
             tint = {r = 1, g = 1, b = 1, a = 1},
             draw_background = true,
-            floating = true
+            floating = true,
         })
     end
 
@@ -249,7 +249,7 @@ end
 ---@param parent_type string
 ---@return function
 function py.iter_prototypes(parent_type)
-    local types = defines.prototypes[parent_type]--[[@as data.AnyPrototype]]
+    local types = defines.prototypes[parent_type] --[[@as data.AnyPrototype]]
     local cur_type, index, value
 
     return function()
@@ -329,7 +329,7 @@ py.add_corner_icon_to_recipe = function(recipe, corner)
     if recipe.main_product then
         result = ITEM(recipe.main_product)
     elseif recipe.results and table_size(recipe.results) >= 1 then
-        result = recipe.results[1]--[[@as data.ProductPrototype]]
+        result = recipe.results[1] --[[@as data.ProductPrototype]]
         if result.type == "fluid" then
             result = FLUID(result.name) --[[@as data.FluidPrototype]]
         else
@@ -358,10 +358,10 @@ py.add_corner_icon_to_recipe = function(recipe, corner)
     end
 
     if recipe.icons then -- If it's already an icons
-        icons = recipe.icons--[[@as data.IconData[] ]]
+        icons = recipe.icons --[[@as data.IconData[] ]]
         icons[#icons + 1] = corner
     elseif result and result.icons then
-        icons = table.deepcopy(result.icons)--[[@as data.IconData[] ]]
+        icons = table.deepcopy(result.icons) --[[@as data.IconData[] ]]
         icons[#icons + 1] = corner
     else -- No icons table, use icon found above
         if icon == nil then
@@ -370,8 +370,8 @@ py.add_corner_icon_to_recipe = function(recipe, corner)
 
         icons = {
             {icon = icon, icon_size = icon_size},
-            corner
-        }--[[@as data.IconData[] ]]
+            corner,
+        } --[[@as data.IconData[] ]]
     end
 
     -- Ensure icon sizes are installed in each icon level
@@ -467,7 +467,7 @@ py.finite_state_machine_working_visualisations = function(params)
 
     states[1].duration = 1
 
-    return graphics_set--[[@as data.WorkingVisualisations]]
+    return graphics_set --[[@as data.WorkingVisualisations]]
 end
 
 ---Returns a flipped animation
@@ -482,7 +482,7 @@ py.flip_4way_animation = function(animation4way)
         south = "north",
         south_west = "north_east",
         west = "east",
-        north_west = "south_east"
+        north_west = "south_east",
     }
     for direction, inverse_direction in pairs(inverse) do
         inverse[direction] = table.deepcopy(animation4way[inverse_direction])
@@ -490,8 +490,8 @@ py.flip_4way_animation = function(animation4way)
     return inverse
 end
 
----Drop-in replacement for script.on_event however it supports multiple handlers per event  
----You can also use 'on_built' 'on_destroyed' and 'on_init' as shortcuts for multiple events.  
+---Drop-in replacement for script.on_event however it supports multiple handlers per event
+---You can also use 'on_built' 'on_destroyed' and 'on_init' as shortcuts for multiple events.
 ---Remember to call py.finalize_events() after all events are declared
 ---@diagnostic disable-next-line: duplicate-set-field
 ---@param event LuaEventType|LuaEventType[]

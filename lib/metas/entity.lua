@@ -8,7 +8,7 @@ local metas = {}
 
 local metatable = {
     __index = function(self, index) return metas[index] or self.prototype[index] end,
-    __newindex = function(self, index, value) self.prototype[index] = value end
+    __newindex = function(self, index, value) self.prototype[index] = value end,
 }
 
 ---@class pYdata.EntityPrototype:pYdata.AnyPrototype,data.EntityPrototype
@@ -41,7 +41,7 @@ ENTITY = setmetatable({}, {
                 local callsite = info.source .. ":" .. info.currentline
                 log.warning("overwriting existing entity: " .. object.name .. " at " .. callsite)
             end
-            data:extend {object}
+            data:extend{object}
             return setmetatable({prototype = object}, metatable):standardize()
         end
     end,
@@ -50,7 +50,7 @@ ENTITY = setmetatable({}, {
             if pdata[name] then return ENTITY(name) end
         end
         return nil
-    end
+    end,
 })
 
 metas.standardize = function(self)
@@ -73,7 +73,7 @@ metas.standardize = function(self)
 end
 
 metas.add_flag = function(self, flag)
-    self.flags = self.flags or {}  
+    self.flags = self.flags or {}
     for _, f in pairs(self.flags) do
         if f == flag then
             return self, false -- flag already exists

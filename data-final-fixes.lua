@@ -20,18 +20,20 @@ end
 -- Spoilage priority --
 -------------------------------------------
 if feature_flags.spoiling then
-    local spoilage_loops = {} -- all known loops
+    local spoilage_loops = {}  -- all known loops
     local spoilage_chains = {} -- all known
-    for _, prototype in pairs(defines.prototypes.item) do for _, spoiler in pairs(data.raw[prototype] or {}) do
-        if spoiler.spoil_result then
-          local spoil_result, spoil_chain, last_checked = find_base_spoil_result(spoiler, {})
-          if spoil_result then -- spoilage chain found, set accordingly
-              spoilage_chains[spoiler.name] = {result = spoil_result, chain = spoil_chain}
-          else -- loop found, save for later
-              spoilage_loops[spoiler.name] = {result = last_checked, chain = spoil_chain}
-          end
+    for _, prototype in pairs(defines.prototypes.item) do
+        for _, spoiler in pairs(data.raw[prototype] or {}) do
+            if spoiler.spoil_result then
+                local spoil_result, spoil_chain, last_checked = find_base_spoil_result(spoiler, {})
+                if spoil_result then -- spoilage chain found, set accordingly
+                    spoilage_chains[spoiler.name] = {result = spoil_result, chain = spoil_chain}
+                else           -- loop found, save for later
+                    spoilage_loops[spoiler.name] = {result = last_checked, chain = spoil_chain}
+                end
+            end
         end
-    end end
+    end
 
     ----------------- handle normal spoilage chains -----------------
     local ignore_items = {} -- list of items to ignore, we've already covered them
@@ -91,7 +93,7 @@ if feature_flags.spoiling then
             spoil_levels[spoiler].spoil_level = spoil_levels[spoil_data.result] + table_size(spoilage_loops[spoil_data.result].chain) - table_size(spoil_data.chain)
         end
     end
-    
+
     ----------------- apply spoil levels -----------------
     for spoiler, spoil_level in pairs(spoil_levels) do
         ITEM(spoiler).spoil_level = spoil_level
@@ -159,7 +161,7 @@ for _, recipe in pairs(data.raw.recipe) do
                     if result.independent_probability and result.independent_probability < 1 then
                         local prob_amt = 0.0
                         if result.amount then
-                            prob_amt = result.amount--[[@as number]]
+                            prob_amt = result.amount --[[@as number]]
                         elseif result.amount_min and result.amount_max then
                             prob_amt = (result.amount_min + result.amount_max) / 2
                         end
@@ -169,7 +171,7 @@ for _, recipe in pairs(data.raw.recipe) do
                         -- Some recipes have random amount for multiples, such as nuclear isotopes.
                         local prob_amt = 0.0
                         if result.amount then
-                            prob_amt = result.amount--[[@as number]]
+                            prob_amt = result.amount --[[@as number]]
                         elseif result.amount_min and result.amount_max then
                             prob_amt = (result.amount_min + result.amount_max) / 2
                         end
@@ -179,7 +181,7 @@ for _, recipe in pairs(data.raw.recipe) do
                         amt = (result.amount_min + result.amount_max) / 2
                         break
                     elseif result.amount then
-                        amt = result.amount--[[@as number]]
+                        amt = result.amount --[[@as number]]
                         break
                     end
                 end
@@ -189,7 +191,7 @@ for _, recipe in pairs(data.raw.recipe) do
         if main_product and recipe.localised_name and recipe.localised_name[1] == "?" then
             for i, name in pairs(recipe.localised_name) do
                 if i > 1 and amt ~= 1 then
-                    recipe.localised_name--[[@as LocalisedString]][i] = {"recipe-name.recipe-amount", tostring(amt), name}
+                    recipe.localised_name --[[@as LocalisedString]][i] = {"recipe-name.recipe-amount", tostring(amt), name}
                 end
             end
         end
@@ -249,8 +251,8 @@ local category_data = {
     ["geothermal-crack"] = {""},
     ["ree"] = {""},
     ["antimonium"] = {""},
-    ["mova"] = {""}
-}--[[@as table<string, LocalisedString>]]
+    ["mova"] = {""},
+} --[[@as table<string, LocalisedString>]]
 for resource, proto in pairs(data.raw.resource) do
     local category_name = proto.category or "basic-solid"
     local entry = category_data[category_name]
@@ -264,15 +266,15 @@ for resource, proto in pairs(data.raw.resource) do
                 {
                     "?",
                     {
-                        "autoplace-control-names." .. resource
+                        "autoplace-control-names." .. resource,
                     },
                     {
                         "",
                         "[img=entity." .. resource .. "]",
-                        {"entity-name." .. resource}
-                    }
-                }
-            }
+                        {"entity-name." .. resource},
+                    },
+                },
+            },
         }
     end
 end
@@ -282,7 +284,7 @@ for category_name, proto in pairs(data.raw["resource-category"]) do
         -- Just one entry besides the string concat
         if #resource_list == 2 then
             -- resource name, not autoplace - no icon. absolutely cursed indexing.
-            local ore_locale = resource_list[2]--[[@cast -?]][2][3][3][3][1]
+            local ore_locale = resource_list[2] --[[@cast -?]][2][3][3][3][1]
             -- {'!'} here just functions to tell '?' to skip the entry
             proto.localised_name = {"?", proto.localised_name or {"!"}, {ore_locale}}
             -- resource description just transposed here
@@ -295,10 +297,10 @@ for category_name, proto in pairs(data.raw["resource-category"]) do
                     "",
                     proto.localised_description or {"resource-category-description." .. category_name},
                     "\n",
-                    resource_list
+                    resource_list,
                 },
-                resource_list
-            }--[[@as data.LocalisedString]]
+                resource_list,
+            } --[[@as data.LocalisedString]]
         end
     end
 end
@@ -403,9 +405,9 @@ if create_signal_mode then
             if recipe.main_product then
                 product = recipe.main_product
             else
-                product = recipe.results--[[@cast -?]][1]--[[@cast -?]].name
+                product = recipe.results --[[@cast -?]][1] --[[@cast -?]].name
             end
-            local types = table.deepcopy(defines.prototypes.item)--[[@as table<string, 0>]]
+            local types = table.deepcopy(defines.prototypes.item) --[[@as table<string, 0>]]
             types["fluid"] = 0
             for ttype, _ in pairs(types) do
                 if data.raw[ttype] and data.raw[ttype][product] then
@@ -417,11 +419,11 @@ if create_signal_mode then
         if old_subgroup and data.raw["item-subgroup"][old_subgroup] then
             local new_subgroup = "recipe-" .. (old_subgroup)
             if not data.raw["item-subgroup"][new_subgroup] then
-                data:extend {{
+                data:extend{{
                     type = "item-subgroup",
                     name = new_subgroup,
                     group = data.raw["item-subgroup"][old_subgroup].group,
-                    order = "zz-" .. (data.raw["item-subgroup"][old_subgroup].order or "")
+                    order = "zz-" .. (data.raw["item-subgroup"][old_subgroup].order or ""),
                 }}
             end
             recipe.subgroup = new_subgroup
@@ -431,14 +433,14 @@ if create_signal_mode then
     end
 end
 
-for _, type in pairs {"furnace", "assembling-machine"} do
+for _, type in pairs{"furnace", "assembling-machine"} do
     for _, prototype in pairs(data.raw[type]) do
         prototype.match_animation_speed_to_activity = false
     end
 end
 
 -- infrastructure times scale with tiers, makes pasting to requester chests and buffering inside assemblers better
-for _, type in pairs {"furnace", "assembling-machine", "mining-drill", "lab"} do
+for _, type in pairs{"furnace", "assembling-machine", "mining-drill", "lab"} do
     for _, prototype in pairs(data.raw[type]) do
         local name = prototype.name
         local tier = tonumber(string.sub(name, -1)) or 1
@@ -463,20 +465,20 @@ end
 require "prototypes.fancy-module-slots"
 
 if not data.raw["module-category"]["quality"] then
-    data:extend {{
+    data:extend{{
         type = "module-category",
-        name = "quality"
+        name = "quality",
     }}
 end
 
 local default_mods = {"productivity", "speed", "efficiency", "quality"}
-for _, value in pairs {"furnace", "assembling-machine", "mining-drill", "lab", "beacon", "rocket-silo"} do
+for _, value in pairs{"furnace", "assembling-machine", "mining-drill", "lab", "beacon", "rocket-silo"} do
     for _, prototype in pairs(data.raw[value]) do
         prototype.allowed_module_categories = prototype.allowed_module_categories or default_mods
     end
 end
 
-for _, vehicle_prototype in pairs {"car", "locomotive", "spider-vehicle"} do
+for _, vehicle_prototype in pairs{"car", "locomotive", "spider-vehicle"} do
     for _, vehicle in pairs(data.raw[vehicle_prototype]) do
         if not vehicle.hidden then
             vehicle.allow_remote_driving = true
@@ -485,7 +487,7 @@ for _, vehicle_prototype in pairs {"car", "locomotive", "spider-vehicle"} do
 end
 
 -- add circuit connections to machines
-for _, crafting_machine_prototype in pairs {"assembling-machine", "rocket-silo", "furnace"} do
+for _, crafting_machine_prototype in pairs{"assembling-machine", "rocket-silo", "furnace"} do
     for _, crafting_machine in pairs(data.raw[crafting_machine_prototype]) do
         if crafting_machine.hidden then goto continue end
         if crafting_machine.circuit_connector then goto continue end
@@ -498,7 +500,7 @@ for _, crafting_machine_prototype in pairs {"assembling-machine", "rocket-silo",
 end
 
 -- fix render layers for construction and logistic bots alt-mode icons
-for _, bot_type in pairs {"construction-robot", "logistic-robot"} do
+for _, bot_type in pairs{"construction-robot", "logistic-robot"} do
     for _, bot in pairs(data.raw[bot_type]) do
         bot.icon_draw_specification = bot.icon_draw_specification or {shift = {0, -0.2}, scale = 0.8, render_layer = "air-entity-info-icon"}
     end
@@ -580,13 +582,13 @@ if py.log.level.debug then
     end
 
     for recipe in pairs(recipes) do
-      tech_log.debug("RECIPE '" .. recipe .. "' is not found to be unlocked anywhere")
+        tech_log.debug("RECIPE '" .. recipe .. "' is not found to be unlocked anywhere")
     end
 
 end
 
 -- cleanup
-if not mods.autotech then 
+if not mods.autotech then
     for _, type in pairs(data.raw) do
         for _, prototype in pairs(type) do
             prototype.autotech_ignore = nil

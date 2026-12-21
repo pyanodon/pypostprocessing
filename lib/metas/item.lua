@@ -6,7 +6,7 @@ local metas = {}
 
 local metatable = {
     __index = function(self, index) return metas[index] or self.prototype[index] end,
-    __newindex = function(self, index, value) self.prototype[index] = value end
+    __newindex = function(self, index, value) self.prototype[index] = value end,
 }
 
 for type in pairs(defines.prototypes.item) do
@@ -47,7 +47,7 @@ ITEM = setmetatable({}, {
                 local callsite = info.source .. ":" .. info.currentline
                 log.warning("overwriting existing item: " .. object.name .. " at " .. callsite)
             end
-            data:extend {object}
+            data:extend{object}
             return setmetatable({prototype = object}, metatable)
         end
     end,
@@ -56,11 +56,11 @@ ITEM = setmetatable({}, {
             if pdata[name] then return ITEM(name) end
         end
         return nil
-    end
+    end,
 })
 
 metas.add_flag = function(self, flag)
-    self.flags = self.flags or {}  
+    self.flags = self.flags or {}
     for _, f in pairs(self.flags) do
         if f == flag then
             return self, false -- flag already exists
@@ -104,13 +104,13 @@ py.spoil_triggers = {
                         affects_target = true,
                         offset_deviation = {{-0.2, -0.2}, {0.2, 0.2}},
                         starting_frame_deviation = 5,
-                        speed_from_center = 0.03
-                    }
-                }
+                        speed_from_center = 0.03,
+                    },
+                },
             },
             items_per_trigger = 1,
         }
-    end
+    end,
 }
 
 metas.spoil = function(self, spoil_result, spoil_ticks)
@@ -142,7 +142,7 @@ metas.add_fuel_category = function(self, category_name)
                 return self, false -- category already set
             end
         end
-        self.fuel_categories[#self.fuel_categories+1] = category_name
+        self.fuel_categories[#self.fuel_categories + 1] = category_name
         return self, true -- successful set
     end
 end
@@ -160,7 +160,7 @@ metas.remove_fuel_category = function(self, category_name)
                 ---@diagnostic disable-next-line: param-type-mismatch
                 table.remove(self.fuel_categories, i)
                 if #self.fuel_categories == 0 then self.fuel_categories = nil end -- remove categories if it is an empty table
-                return self, true -- successfully removed
+                return self, true                                                 -- successfully removed
             end
         end
         return self, false -- category not found
@@ -209,7 +209,7 @@ metas.has_fuel_categories = function(self, categories, all)
         if all and not self:has_fuel_category(category) then
             return false -- all categories must be contained but this one was not
         elseif not all and self:has_fuel_category(category) then
-            return true -- any categories must match and this one matched
+            return true  -- any categories must match and this one matched
         end
     end
     return not not all -- all categories matched, or none did

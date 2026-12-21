@@ -1,5 +1,5 @@
 local config = {
-    PY_GRAPHICS_MODS = table.invert {"__pyalienlifegraphics__", "__pyalienlifegraphics2__", "__pyalienlifegraphics3__",
+    PY_GRAPHICS_MODS = table.invert{"__pyalienlifegraphics__", "__pyalienlifegraphics2__", "__pyalienlifegraphics3__",
         "__pyalternativeenergygraphics__", "__pycoalprocessinggraphics__", "__pyfusionenergygraphics__", "__pyhightechgraphics__",
         "__pyindustry__", "__pypetroleumhandlinggraphics__", "__pyraworesgraphics__", "__pyaliensgraphics__", "__pystellarexpeditiongraphics__"},
 
@@ -14,7 +14,7 @@ local config = {
         "pyalternativeenergy",
         "PyBlock",
         "pystellarexpedition",
-        "pyaliens"
+        "pyaliens",
     },
     TC_SCIENCE_PACK_COUNTS_PER_LEVEL = {},
     TC_TECH_INGREDIENTS_PER_LEVEL = {},
@@ -31,7 +31,7 @@ local config = {
     },
 
     SCIENCE_PACKS = {},
-    SCIENCE_PACK_INDEX = {}
+    SCIENCE_PACK_INDEX = {},
 }
 
 ---@cast config.PY_GRAPHICS_MODS table<string, uint>
@@ -126,7 +126,7 @@ for highest_level_pack, counts_per_level in pairs(config.TC_SCIENCE_PACK_COUNTS_
     local packs = {}
 
     for level, count in pairs(counts_per_level) do
-        packs[#packs + 1] = {config.SCIENCE_PACKS[pack_count - level + 1], count}--[[@as data.ResearchIngredient]]
+        packs[#packs + 1] = {config.SCIENCE_PACKS[pack_count - level + 1], count} --[[@as data.ResearchIngredient]]
     end
 
     config.TC_TECH_INGREDIENTS_PER_LEVEL[highest_level_pack] = packs

@@ -4,7 +4,7 @@ if mods["Transport_Drones"] then
         "request-depot",
         "buffer-depot",
         "fuel-depot",
-        "fluid-depot"
+        "fluid-depot",
     }
     data.raw.technology["transport-system"].prerequisites = nil
     data.raw.recipe["road"].categories = {"crafting-with-fluid"}
@@ -23,15 +23,15 @@ if mods["Transport_Drones"] then
         -- if data.raw.recipe[depotrecipe] and data.raw.recipe[depotrecipe].ingredients["iron-plate"] then
         --     data.raw.recipe[depotrecipe].ingredients["iron-plate"].amount = data.raw.recipe[depotrecipe].ingredients["iron-plate"].amount / 2
         -- end
-        RECIPE(depotrecipe):add_ingredient {type = "item", name = "electronic-circuit", amount = 1}:add_ingredient {type = "item", name = "solder", amount = 5}
+        RECIPE(depotrecipe):add_ingredient{type = "item", name = "electronic-circuit", amount = 1}:add_ingredient{type = "item", name = "solder", amount = 5}
     end
     RECIPE("transport-drone"):remove_ingredient("engine-unit"):remove_ingredient("small-parts-01"):remove_ingredient("steel-plate")
-    RECIPE("transport-drone"):add_ingredient {type = "item", name = "electronic-circuit", amount = 10}:add_ingredient {type = "item", name = "glass", amount = 15}:add_ingredient {type = "item", name = "copper-plate", amount = 20}
-    RECIPE("transport-drone"):add_ingredient {type = "item", name = "engine-unit", amount = 5}:add_ingredient {type = "item", name = "small-parts-01", amount = 10}:add_ingredient {type = "item", name = "steel-plate", amount = 20}
+    RECIPE("transport-drone"):add_ingredient{type = "item", name = "electronic-circuit", amount = 10}:add_ingredient{type = "item", name = "glass", amount = 15}:add_ingredient{type = "item", name = "copper-plate", amount = 20}
+    RECIPE("transport-drone"):add_ingredient{type = "item", name = "engine-unit", amount = 5}:add_ingredient{type = "item", name = "small-parts-01", amount = 10}:add_ingredient{type = "item", name = "steel-plate", amount = 20}
     if mods["pycoalprocessing"] then
-        RECIPE("road"):add_ingredient {type = "item", name = "coke", amount = 10}
+        RECIPE("road"):add_ingredient{type = "item", name = "coke", amount = 10}
     else
-        RECIPE("road"):add_ingredient {type = "item", name = "coal", amount = 10}
+        RECIPE("road"):add_ingredient{type = "item", name = "coal", amount = 10}
     end
     if mods["pypetroleumhandling"] then
         RECIPE("fast-road"):replace_ingredient("crude-oil", "tar"):replace_ingredient("concrete", "road")

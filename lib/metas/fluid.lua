@@ -6,7 +6,7 @@ local metas = {}
 
 local metatable = {
     __index = function(self, index) return metas[index] or self.prototype[index] end,
-    __newindex = function(self, index, value) self.prototype[index] = value end
+    __newindex = function(self, index, value) self.prototype[index] = value end,
 }
 
 ---@class pYdata.FluidPrototype:pYdata.AnyPrototype,data.FluidPrototype
@@ -28,14 +28,14 @@ FLUID = setmetatable({}, {
                 log.warning("overwriting existing fluid: " .. object.name .. " at " .. callsite)
             end
             object.type = "fluid"
-            data:extend {object}
+            data:extend{object}
             return setmetatable({prototype = object}, metatable)
         end
     end,
     __index = function(self, name)
         if data.raw.fluid[name] then return FLUID(name) end
         return nil
-    end
+    end,
 })
 
 return metas

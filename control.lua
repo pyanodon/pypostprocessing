@@ -152,7 +152,7 @@ local checked_mods = {
     pyindustry = true,
     pypetroleumhandling = true,
     pypostprocessing = true,
-    pyrawores = true
+    pyrawores = true,
 }
 
 commands.add_command("check-technology-consistency", {"command-help.check-technology-consistency"}, function()
@@ -172,11 +172,11 @@ commands.add_command("check-technology-consistency", {"command-help.check-techno
             if tech.enabled ~= prototype.enabled then
                 tech.enabled = prototype.enabled
                 local localised_name = tech.localised_name or ("technology-name." .. name)
-                game.print {"command-output.fixed-technology", localised_name}
+                game.print{"command-output.fixed-technology", localised_name}
             end
         end
     end
-    game.print {"command-output.consistency-check-complete"}
+    game.print{"command-output.consistency-check-complete"}
 end)
 
 if settings.startup["pypp-tests"].value then require "tests.control" end

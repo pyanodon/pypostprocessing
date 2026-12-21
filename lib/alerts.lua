@@ -15,7 +15,7 @@ storage = storage --[[@as PyPostProcessingStorage]]
 ---@param blink_interval integer? default 30 ticks
 ---@return LuaRenderObject
 py.draw_error_sprite = function(entity, sprite, time_to_live, blink_interval)
-    return rendering.draw_sprite {
+    return rendering.draw_sprite{
         sprite = sprite,
         x_scale = entity.prototype.alert_icon_scale or 0.5,
         y_scale = entity.prototype.alert_icon_scale or 0.5,
@@ -23,7 +23,7 @@ py.draw_error_sprite = function(entity, sprite, time_to_live, blink_interval)
         surface = entity.surface,
         time_to_live = time_to_live,
         blink_interval = blink_interval or 30,
-        render_layer = "air-entity-info-icon"
+        render_layer = "air-entity-info-icon",
     }
 end
 
@@ -45,7 +45,7 @@ py.generate_alert = function(entity, signal, icon, message, show_on_map)
         message = message,
         show_on_map = show_on_map,
         offset = game.tick % 600,
-        rendering = py.draw_error_sprite(entity, icon)
+        rendering = py.draw_error_sprite(entity, icon),
     }
     return storage.alert_count
 end
@@ -59,7 +59,7 @@ py.clear_alert = function(alert_id)
     if alert_data.entity and alert_data.entity.valid then
         alert_data.entity.force.remove_alert{
             entity = alert_data.entity,
-            surface = alert_data.surface
+            surface = alert_data.surface,
         }
         alert_data.rendering.destroy()
     else
@@ -68,7 +68,7 @@ py.clear_alert = function(alert_id)
                 type = defines.alert_type.custom,
                 surface = alert_data.surface,
                 icon = alert_data.signal,
-                message = alert_data.message
+                message = alert_data.message,
             }) do
                 alert_data.force.remove_alert(alert)
             end

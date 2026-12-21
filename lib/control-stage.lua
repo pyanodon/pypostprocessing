@@ -36,8 +36,8 @@ end
 ---@param factor number? default 1
 ---@return MapPosition
 py.randomize_position = function(position, factor)
-    local x = position.x or position[1]--[[@as number]]
-    local y = position.y or position[2]--[[@as number]]
+    local x = position.x or position[1] --[[@as number]]
+    local y = position.y or position[2] --[[@as number]]
     factor = factor or 1
     return {x = x + factor * (random() - 0.5), y = y + factor * (random() - 0.5)}
 end
@@ -51,7 +51,7 @@ end
 py.cancel_creation = function(entity, player_index, message, color)
     local inserted = 0
     local items_to_place_this = entity.prototype.items_to_place_this
-    local item_to_place = items_to_place_this and items_to_place_this[1]--[[@as ItemStackIdentification]]
+    local item_to_place = items_to_place_this and items_to_place_this[1] --[[@as ItemStackIdentification]]
     local surface = entity.surface
     local position = entity.position
     local name = entity.name
@@ -80,16 +80,16 @@ py.cancel_creation = function(entity, player_index, message, color)
     end
 
     if inserted == 0 and item_to_place then
-        surface.spill_item_stack {
+        surface.spill_item_stack{
             position = position,
             stack = item_to_place,
             enable_looted = true,
             force = entity.force_index,
-            allow_belts = false
+            allow_belts = false,
         }
     end
 
-    entity.destroy {raise_destroy = true}
+    entity.destroy{raise_destroy = true}
 
     if not message then return end
 
@@ -97,11 +97,11 @@ py.cancel_creation = function(entity, player_index, message, color)
     local last_message = storage._last_cancel_creation_message or 0
     if last_message + 60 < tick then
         for _, player in pairs(game.connected_players) do
-            player.create_local_flying_text {
+            player.create_local_flying_text{
                 text = message,
                 position = position,
                 color = color,
-                create_at_cursor = player.index == player_index
+                create_at_cursor = player.index == player_index,
             }
         end
         storage._last_cancel_creation_message = tick
@@ -161,7 +161,7 @@ end
 py.find_grandparent = function(element, name)
     while element do
         if element.name == name then return element end
-        element = element.parent--[[@as LuaGuiElement]]
+        element = element.parent --[[@as LuaGuiElement]]
     end
     error("Could not find parent gui element with name: " .. name)
 end
@@ -175,7 +175,7 @@ local si_prefixes = {
     "si-prefix-symbol-peta",
     "si-prefix-symbol-exa",
     "si-prefix-symbol-zetta",
-    "si-prefix-symbol-yotta"
+    "si-prefix-symbol-yotta",
 }
 ---formats a number into the amount of energy. Requires 'W' or 'J' as the second parameter
 ---@param energy number
@@ -196,7 +196,7 @@ py.format_energy = function(energy, watts_or_joules)
         energy = energy / 1000
         prefix = prefix + 1
     end
-    return {"", string.format("%.1f", energy), " ", si_prefixes[prefix] and {si_prefixes[prefix]} or "* 10^" .. (prefix * 3) .. " ", {watts_or_joules}}--[[@as LocalisedString]]
+    return {"", string.format("%.1f", energy), " ", si_prefixes[prefix] and {si_prefixes[prefix]} or "* 10^" .. (prefix * 3) .. " ", {watts_or_joules}} --[[@as LocalisedString]]
 end
 
 ---Returns the distance from 0,0
@@ -212,8 +212,8 @@ end
 ---@param second MapPosition
 ---@return number
 py.distance_squared = function(first, second)
-    local x = first.x--[[@as number]] - second.x--[[@as number]]
-    local y = first.y--[[@as number]] - second.y--[[@as number]]
+    local x = first.x --[[@as number]] - second.x --[[@as number]]
+    local y = first.y --[[@as number]] - second.y --[[@as number]]
     return x * x + y * y
 end
 
@@ -223,7 +223,7 @@ end
 ---@return number
 py.get_planet_property = function(planet, property)
     if planet.surface then return planet.surface.get_property(property) end
-    return planet.prototype.surface_properties--[[@cast -?]][property]
+    return planet.prototype.surface_properties --[[@cast -?]][property]
 end
 
 ---Returns the undo item and action associated with this entity
@@ -233,7 +233,7 @@ end
 ---@return uint32? item_index, uint32? action_index
 py.find_latest_undo_action = function(player_index, entity, type)
     if not player_index or not entity or not entity.valid then return end
-    local stack = game.get_player(player_index)--[[@as LuaPlayer]].undo_redo_stack
+    local stack = game.get_player(player_index) --[[@as LuaPlayer]].undo_redo_stack
     local name = entity.name == "entity-ghost" and entity.ghost_name or entity.name
     for i = 1, stack.get_undo_item_count() do
         for a, action in pairs(stack.get_undo_item(i)) do

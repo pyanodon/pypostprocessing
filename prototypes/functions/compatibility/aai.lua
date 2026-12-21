@@ -20,22 +20,22 @@ if mods["aai-signal-transmission"] then
         count = 200,
         time = 60,
         ingredients = {
-            { "logistic-science-pack", 1 }
-        }
+            {"logistic-science-pack", 1},
+        },
     }
 
     RECIPE("aai-signal-sender")
         :replace_ingredient("processing-unit", "electronic-circuit")
         :replace_ingredient("electric-engine-unit", "mechanical-parts-01", 2)
-        :add_ingredient({ type = "item", name = "intermetallics", amount = 20 })
-        :add_ingredient({ type = "item", name = "duralumin", amount = 20 })
-        :add_ingredient({ type = "item", name = "small-parts-01", amount = 30 })
+        :add_ingredient{type = "item", name = "intermetallics", amount = 20}
+        :add_ingredient{type = "item", name = "duralumin", amount = 20}
+        :add_ingredient{type = "item", name = "small-parts-01", amount = 30}
 
 
     RECIPE("aai-signal-receiver")
         :replace_ingredient("processing-unit", "electronic-circuit")
         :replace_ingredient("electric-engine-unit", "gearbox-mk01", 5)
-        :add_ingredient({ type = "item", name = "shaft-mk01", amount = 2 })
-        :add_ingredient({ type = "item", name = "lead-plate", amount = 10 })
-        :add_ingredient({ type = "item", name = "small-parts-01", amount = 10 })
+        :add_ingredient{type = "item", name = "shaft-mk01", amount = 2}
+        :add_ingredient{type = "item", name = "lead-plate", amount = 10}
+        :add_ingredient{type = "item", name = "small-parts-01", amount = 10}
 end

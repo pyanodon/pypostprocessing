@@ -1,10 +1,10 @@
 require("prototypes.custom-input")
 -- Log all mods & versions, Alien Biomes already does this so we skip if it is active
 if not mods["alien-biomes"] then
-    log("MODSET:\n" .. serpent.block(mods, {sortkeys=false}))
+    log("MODSET:\n" .. serpent.block(mods, {sortkeys = false}))
 end
 -- Log all settings, we disable sort here to hopefully keep it grouped by mod
-log("SETTINGS:\n" .. serpent.block(settings, {sortkeys=false}))
+log("SETTINGS:\n" .. serpent.block(settings, {sortkeys = false}))
 
 require "lib"
 

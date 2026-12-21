@@ -2,7 +2,7 @@
 if mods["omnimatter_compression"] then return end
 
 -- custom module alt-mode draw positioning
-for prototype_name, inventory in pairs {
+for prototype_name, inventory in pairs{
     ["mining-drill"] = defines.inventory.mining_drill_modules,
     ["assembling-machine"] = defines.inventory.crafter_modules,
     ["furnace"] = defines.inventory.crafter_modules,
@@ -25,8 +25,8 @@ for prototype_name, inventory in pairs {
 
         if not machine.module_slots or machine.module_slots == 0 then goto continue end
 
-        local scale_factors = {1}--[[@as number[] ]]
-        for i = 1, 20 do scale_factors[i + 1] = scale_factors[i]--[[@cast -?]] * 0.95 end
+        local scale_factors = {1} --[[@as number[] ]]
+        for i = 1, 20 do scale_factors[i + 1] = scale_factors[i] --[[@cast -?]] * 0.95 end
 
         if width > 4 then table.insert(scale_factors, 1, 1.25) end
         if width > 5 then table.insert(scale_factors, 1, 1.5) end

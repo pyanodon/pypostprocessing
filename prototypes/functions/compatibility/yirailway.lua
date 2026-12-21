@@ -11,7 +11,7 @@ if mods["yi_railway"] and mods["pyindustry"] then
 
                 RECIPE(recipe_name):add_unlock("railway")
 
-                local resultname = recipe.results--[[@cast -?]][1]--[[@cast -?]]["name"]--[[@as string]]
+                local resultname = recipe.results --[[@cast -?]][1] --[[@cast -?]]["name"] --[[@as string]]
                 local loco = data.raw.locomotive["locomotive"]
                 if (loco and data.raw.locomotive[resultname]) then
                     data.raw.locomotive[resultname].weight = loco.weight
@@ -36,7 +36,7 @@ if mods["yi_railway"] and mods["pyindustry"] then
 
                 RECIPE(recipe_name):add_unlock("railway-mk02")
 
-                local resultname = recipe.results--[[@cast -?]][1]--[[@cast -?]]["name"]--[[@as string]]
+                local resultname = recipe.results --[[@cast -?]][1] --[[@cast -?]]["name"] --[[@as string]]
                 local loco = data.raw.locomotive["mk02-locomotive"]
 
                 data.raw.locomotive[resultname].weight = loco.weight
@@ -59,7 +59,7 @@ if mods["yi_railway"] and mods["pyindustry"] then
 
                 RECIPE(recipe_name):add_unlock("railway")
 
-                local resultname = recipe.results--[[@cast -?]][1]--[[@cast -?]]["name"]--[[@as string]]
+                local resultname = recipe.results --[[@cast -?]][1] --[[@cast -?]]["name"] --[[@as string]]
                 local wagon = data.raw["cargo-wagon"]["cargo-wagon"]
                 local ywagon = data.raw["cargo-wagon"][resultname]
 
@@ -78,7 +78,7 @@ if mods["yi_railway"] and mods["pyindustry"] then
 
                 RECIPE(recipe_name):add_unlock("railway")
 
-                local resultname = recipe.results--[[@cast -?]][1]--[[@cast -?]]["name"]--[[@as string]]
+                local resultname = recipe.results --[[@cast -?]][1] --[[@cast -?]]["name"] --[[@as string]]
                 local wagon = data.raw["fluid-wagon"]["fluid-wagon"]
                 local ywagon = data.raw["fluid-wagon"][resultname]
 
@@ -91,7 +91,7 @@ if mods["yi_railway"] and mods["pyindustry"] then
             else
                 recipe.hidden = true
                 if (recipe.results) then
-                    for i, v in ipairs(recipe.results[1]--[[@cast -?]]) do
+                    for i, v in ipairs(recipe.results[1] --[[@cast -?]]) do
                         --log('  disabling '..v.name)
                         v.hidden = true
                     end
@@ -100,7 +100,7 @@ if mods["yi_railway"] and mods["pyindustry"] then
         elseif string.sub(recipe_name, 1, 4) == "yir_" and string.find(recipe_name, "pyvoid") == nil then
             recipe.hidden = true
             if (recipe.results) then
-                for i, v in ipairs(recipe.results[1]--[[@cast -?]]) do
+                for i, v in ipairs(recipe.results[1] --[[@cast -?]]) do
                     --log('  disabling '..v.name)
                     v.hidden = true
                 end

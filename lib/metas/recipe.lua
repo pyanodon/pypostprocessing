@@ -9,7 +9,7 @@ local metas = {}
 
 local metatable = {
     __index = function(self, index) return metas[index] or self.prototype[index] end,
-    __newindex = function(self, index, value) self.prototype[index] = value end
+    __newindex = function(self, index, value) self.prototype[index] = value end,
 }
 
 ---@class pYdata.RecipePrototype:pYdata.AnyPrototype,data.RecipePrototype
@@ -57,7 +57,7 @@ RECIPE = setmetatable({}, {
                     end,
                     __call = function(self2)
                         return self2
-                    end
+                    end,
                 })
             end
             object = assert(data.raw.recipe[object], "Recipe " .. object .. " does not exist")
@@ -73,14 +73,14 @@ RECIPE = setmetatable({}, {
                 log.warning("overwriting existing recipe: " .. object.name .. " at " .. callsite)
             end
             object.type = "recipe"
-            data:extend {object}
+            data:extend{object}
             return setmetatable({prototype = object}, metatable):standardize()
         end
     end,
     __index = function(self, name)
         if data.raw.recipe[name] then return RECIPE(name) end
         return nil
-    end
+    end,
 })
 
 metas.standardize = function(self)
@@ -386,7 +386,7 @@ metas.multiply_ingredient_amount = function(self, ingredient_name, percent)
                 self:remove_ingredient(ingredient_name)
                 return self, true -- successful multiply
             end
-            return self, true -- successful multiply
+            return self, true     -- successful multiply
         end
     end
 
@@ -404,7 +404,7 @@ metas.add_result_amount = function(self, result_name, increase)
                 self:remove_result(result_name)
                 return self, true -- successful addition
             end
-            return self, true -- successful addition
+            return self, true     -- successful addition
         end
     end
 
@@ -422,7 +422,7 @@ metas.add_ingredient_amount = function(self, ingredient_name, increase)
                 self:remove_ingredient(ingredient_name)
                 return self, true -- successful addition
             end
-            return self, true -- successful addition
+            return self, true     -- successful addition
         end
     end
 
@@ -451,7 +451,7 @@ metas.add_category = function(self, category_name)
                 return self, false -- category already set
             end
         end
-        self.categories[#self.categories+1] = category_name
+        self.categories[#self.categories + 1] = category_name
         return self, true -- successful set
     end
 end
@@ -471,7 +471,7 @@ metas.remove_category = function(self, category_name)
                 ---@diagnostic disable-next-line: param-type-mismatch
                 table.remove(self.categories, i)
                 if #self.categories == 0 then self.categories = nil end -- remove categories if it is an empty table
-                return self, true -- successfully removed
+                return self, true                                       -- successfully removed
             end
         end
         return self, false -- category not found
@@ -524,7 +524,7 @@ metas.has_categories = function(self, categories, all)
         if all and not self:has_category(category) then
             return false -- all categories must be contained but this one was not
         elseif not all and self:has_category(category) then
-            return true -- any categories must match and this one matched
+            return true  -- any categories must match and this one matched
         end
     end
     return not not all -- all categories matched, or none did
@@ -562,7 +562,7 @@ metas.get_main_product = function(self, allow_multi_product)
     target, target_type = result.name, result.type or target_type
     -- Find our prototype :)
     for _, category in py.iter_prototype_categories(target_type) do
-        local proto = category[target--[[@as any]]]
+        local proto = category[ target --[[@as any]] ]
         if proto then return proto end
     end
     -- haha oh no
@@ -576,7 +576,7 @@ local function icons(proto)
     if proto.icon then
         return {{
             icon = proto.icon,
-            icon_size = proto.icon_size
+            icon_size = proto.icon_size,
         }}
     end
 end

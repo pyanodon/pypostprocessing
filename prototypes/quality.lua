@@ -4,11 +4,11 @@ local RECYCLING_ICON_FILEPATH = "__recycler__/graphics/icons/recycling.png"
 
 local deadrecipes = {}
 for _, recipe in pairs(data.raw.recipe) do
-    if string.match(recipe.name, "recycling") 
-        and recipe.icons 
-        and recipe.icons[1] 
-        and recipe.icons[1].icon == RECYCLING_ICON_FILEPATH 
-        and #(recipe.results or {}) > 0 
+    if string.match(recipe.name, "recycling")
+        and recipe.icons
+        and recipe.icons[1]
+        and recipe.icons[1].icon == RECYCLING_ICON_FILEPATH
+        and #(recipe.results or {}) > 0
     then
         -- we can have empty ingredients when other mods are involved :(
         local ingredient = recipe.ingredients and recipe.ingredients[1]
@@ -38,7 +38,7 @@ for _, technology in pairs(data.raw.technology) do
             local new_effects = {}
             for i, effect in pairs(technology.effects) do
                 if not blacklisted_incidies[i] then
-                    new_effects[#new_effects+1] = effect
+                    new_effects[#new_effects + 1] = effect
                 end
             end
             technology.effects = new_effects

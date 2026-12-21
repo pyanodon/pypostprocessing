@@ -1,4 +1,4 @@
-data:extend {
+data:extend{
     {
         type = "bool-setting",
         name = "pypp-big-inventory-gui",
@@ -41,7 +41,7 @@ data:extend {
         default_value = 0.5,
         minimum_value = 0,
         maximum_value = 10,
-        order = "a"
+        order = "a",
     },
     {
         type = "string-setting",
@@ -50,5 +50,5 @@ data:extend {
         default_value = "info",
         allowed_values = {"warning", "info", "debug", "callsite"},
         order = "f",
-    }
+    },
 }

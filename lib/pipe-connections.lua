@@ -15,7 +15,7 @@ py.pipe_pictures = function(pictures, shift_north, shift_south, shift_west, shif
                 width = require("__base__/graphics/entity/" .. pictures .. "/" .. pictures .. "-pipe-N").width,
                 height = require("__base__/graphics/entity/" .. pictures .. "/" .. pictures .. "-pipe-N").height,
                 shift = shift_north,
-                scale = 0.5
+                scale = 0.5,
             } or py.empty_image(),
         south = shift_south and
             {
@@ -24,7 +24,7 @@ py.pipe_pictures = function(pictures, shift_north, shift_south, shift_west, shif
                 width = require("__base__/graphics/entity/" .. pictures .. "/" .. pictures .. "-pipe-S").width,
                 height = require("__base__/graphics/entity/" .. pictures .. "/" .. pictures .. "-pipe-S").height,
                 shift = shift_south,
-                scale = 0.5
+                scale = 0.5,
             } or py.empty_image(),
         west = shift_west and
             {
@@ -33,7 +33,7 @@ py.pipe_pictures = function(pictures, shift_north, shift_south, shift_west, shif
                 width = require("__base__/graphics/entity/" .. pictures .. "/" .. pictures .. "-pipe-W").width,
                 height = require("__base__/graphics/entity/" .. pictures .. "/" .. pictures .. "-pipe-W").height,
                 shift = shift_west,
-                scale = 0.5
+                scale = 0.5,
             } or py.empty_image(),
         east = shift_east and
             {
@@ -42,9 +42,9 @@ py.pipe_pictures = function(pictures, shift_north, shift_south, shift_west, shif
                 width = require("__base__/graphics/entity/" .. pictures .. "/" .. pictures .. "-pipe-E").width,
                 height = require("__base__/graphics/entity/" .. pictures .. "/" .. pictures .. "-pipe-E").height,
                 shift = shift_east,
-                scale = 0.5
-            } or py.empty_image()
-    }--[[@as data.Sprite4Way]]
+                scale = 0.5,
+            } or py.empty_image(),
+    } --[[@as data.Sprite4Way]]
     for direction, image in pairs(replacements or {}) do
         if new_pictures[direction].filename ~= "__core__/graphics/empty.png" then
             new_pictures[direction].filename = image.filename
@@ -78,7 +78,7 @@ py.pipe_covers = function(n, s, w, e)
                     priority = "extra-high",
                     width = 128,
                     height = 128,
-                    scale = 0.5
+                    scale = 0.5,
                 },
                 {
                     filename = "__base__/graphics/entity/pipe-covers/pipe-cover-north-shadow.png",
@@ -86,9 +86,9 @@ py.pipe_covers = function(n, s, w, e)
                     width = 128,
                     height = 128,
                     scale = 0.5,
-                    draw_as_shadow = true
-                }
-            }
+                    draw_as_shadow = true,
+                },
+            },
         } or py.empty_image(),
         east = e and {
             layers = {
@@ -97,7 +97,7 @@ py.pipe_covers = function(n, s, w, e)
                     priority = "extra-high",
                     width = 128,
                     height = 128,
-                    scale = 0.5
+                    scale = 0.5,
                 },
                 {
                     filename = "__base__/graphics/entity/pipe-covers/pipe-cover-east-shadow.png",
@@ -105,9 +105,9 @@ py.pipe_covers = function(n, s, w, e)
                     width = 128,
                     height = 128,
                     scale = 0.5,
-                    draw_as_shadow = true
-                }
-            }
+                    draw_as_shadow = true,
+                },
+            },
         } or py.empty_image(),
         south = s and {
             layers = {
@@ -116,7 +116,7 @@ py.pipe_covers = function(n, s, w, e)
                     priority = "extra-high",
                     width = 128,
                     height = 128,
-                    scale = 0.5
+                    scale = 0.5,
                 },
                 {
                     filename = "__base__/graphics/entity/pipe-covers/pipe-cover-south-shadow.png",
@@ -124,9 +124,9 @@ py.pipe_covers = function(n, s, w, e)
                     width = 128,
                     height = 128,
                     scale = 0.5,
-                    draw_as_shadow = true
-                }
-            }
+                    draw_as_shadow = true,
+                },
+            },
         } or py.empty_image(),
         west = w and {
             layers = {
@@ -135,7 +135,7 @@ py.pipe_covers = function(n, s, w, e)
                     priority = "extra-high",
                     width = 128,
                     height = 128,
-                    scale = 0.5
+                    scale = 0.5,
                 },
                 {
                     filename = "__base__/graphics/entity/pipe-covers/pipe-cover-west-shadow.png",
@@ -143,10 +143,10 @@ py.pipe_covers = function(n, s, w, e)
                     width = 128,
                     height = 128,
                     scale = 0.5,
-                    draw_as_shadow = true
-                }
-            }
-        } or py.empty_image()
+                    draw_as_shadow = true,
+                },
+            },
+        } or py.empty_image(),
     }
 end
 
@@ -170,8 +170,8 @@ py.sexy_pipe_pictures = function()
                         scale = 0.5,
                         draw_as_shadow = true,
                     }
-                )
-            }
+                ),
+            },
         }
     end
 
@@ -179,7 +179,7 @@ py.sexy_pipe_pictures = function()
         north = by_direction("north"),
         east = by_direction("east"),
         south = by_direction("south"),
-        west = by_direction("west")
+        west = by_direction("west"),
     }
 end
 
@@ -194,8 +194,8 @@ py.sexy_pipe_pictures_frozen = function()
                     {
                         scale = 0.5,
                     }
-                )
-            }
+                ),
+            },
         }
     end
 
@@ -203,6 +203,6 @@ py.sexy_pipe_pictures_frozen = function()
         north = by_direction("north"),
         east = by_direction("east"),
         south = by_direction("south"),
-        west = by_direction("west")
+        west = by_direction("west"),
     }
 end

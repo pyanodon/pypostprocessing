@@ -11,9 +11,9 @@ if helpers.stage == "prototype" then log("log level: " .. log_level) end
 
 -- returns whether the logger will print this log level
 py.log.level = {
-  warning = log_level >= int_log_levels.warning,
-  info = log_level >= int_log_levels.info,
-  debug = log_level >= int_log_levels.debug,
+    warning = log_level >= int_log_levels.warning,
+    info = log_level >= int_log_levels.info,
+    debug = log_level >= int_log_levels.debug,
 }
 
 local log_callsite = function(stack_level)
@@ -31,7 +31,7 @@ end
 ---@param message string
 ---@param info_level int used to print the actual call site
 local log_debug = function(category, message, info_level)
-    
+
     log("DEBUG: " .. category .. ": " .. message)
     log_callsite(info_level)
 end
@@ -69,7 +69,7 @@ if log_level < int_log_levels.warning then
     end
 end
 
---- returns a logger which adds the category to all logs  
+--- returns a logger which adds the category to all logs
 --- logs respect the pypp log level setting
 ---@param category string used to identify what the log is about
 ---@return Logger

@@ -66,7 +66,7 @@ local pyal_globals = {
     "entity_changed_unit_number",
     "order_by_distance",
     "Mounts",
-    "RecipeGUI"
+    "RecipeGUI",
 }
 
 local maraxsis_globals = {
@@ -128,7 +128,7 @@ local pyae_globals = {
     "Solar",
     "Wind",
     "Aerial",
-    "Tidal"
+    "Tidal",
 }
 
 local debugadapter_globals = {

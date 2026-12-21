@@ -10,13 +10,13 @@ local function set_underground_recipe(underground, belt, prev_underground, prev_
     if prev_underground then
         prev_dist = data.raw["underground-belt"][prev_underground].max_distance + 1
         local recipe = RECIPE(belt):standardize()
-        local belt_count = recipe.ingredients[1]--[[@cast -?]].amount
+        local belt_count = recipe.ingredients[1] --[[@cast -?]].amount
         local fluid = false
 
         for _, ing in pairs(recipe.ingredients) do
             if ing.name ~= prev_belt then
                 RECIPE(underground):remove_ingredient(ing.name)
-                    :add_ingredient {type = ing.type, name = ing.name, amount = ing.amount * prev_dist / belt_count}
+                                   :add_ingredient{type = ing.type, name = ing.name, amount = ing.amount * prev_dist / belt_count}
 
                 if ing.type == "fluid" then fluid = true end
             end
@@ -27,7 +27,7 @@ local function set_underground_recipe(underground, belt, prev_underground, prev_
         end
     end
 
-    RECIPE(underground):remove_ingredient(belt):add_ingredient {type = "item", name = belt, amount = dist - prev_dist}
+    RECIPE(underground):remove_ingredient(belt):add_ingredient{type = "item", name = belt, amount = dist - prev_dist}
 end
 
 
@@ -43,7 +43,7 @@ local big_recipe_icons_blacklist = {
     ["rc-mk04"] = true,
 }
 
-for _, prototype in pairs {"assembling-machine", "furnace", "container", "logistic-container"} do
+for _, prototype in pairs{"assembling-machine", "furnace", "container", "logistic-container"} do
     for _, entity in pairs(data.raw[prototype]) do
         if not entity.name or big_recipe_icons_blacklist[entity.name] then goto continue end
         local box = entity.selection_box or entity.collision_box
@@ -57,7 +57,7 @@ for _, prototype in pairs {"assembling-machine", "furnace", "container", "logist
         --entity.alert_icon_scale = scale
         entity.icon_draw_specification = {
             scale = scale,
-            scale_for_many = scale
+            scale_for_many = scale,
         }
         ::continue::
     end
@@ -69,7 +69,7 @@ if settings.startup["pypp-big-inventory-gui"].value then
 end
 
 if settings.startup["pypp-compactified-recipe-tooltips"].value then
-    for _, type in pairs {"assembling-machine", "furnace", "rocket-silo"} do
+    for _, type in pairs{"assembling-machine", "furnace", "rocket-silo"} do
         for _, entity in pairs(data.raw[type]) do
             if
                 entity.name and
@@ -85,7 +85,7 @@ if settings.startup["pypp-compactified-recipe-tooltips"].value then
 end
 
 if data.raw["character"]["ulric-man"] then
-    table.insert(data.raw["character"]["ulric-man"].flags--[[@cast -?]], "not-in-made-in")
+    table.insert(data.raw["character"]["ulric-man"].flags --[[@cast -?]], "not-in-made-in")
 end
 
 -- make sure very early techs are not effected by the tech cost multiplier
@@ -107,7 +107,7 @@ prevent_cost_multiplier("coal-processing-1")
 
 -- Add open/close SFX to machines
 
-for _, type in pairs {"assembling-machine", "furnace", "lab", "rocket-silo", "beacon", "mining-drill"} do
+for _, type in pairs{"assembling-machine", "furnace", "lab", "rocket-silo", "beacon", "mining-drill"} do
     for _, entity in pairs(data.raw[type]) do
         if not entity.open_sound then entity.open_sound = {filename = "__base__/sound/machine-open.ogg", volume = 0.5} end
         if not entity.close_sound then entity.close_sound = {filename = "__base__/sound/machine-close.ogg", volume = 0.5} end

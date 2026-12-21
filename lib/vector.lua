@@ -102,8 +102,8 @@ py.vector = {
         ---@return Pyvector
         rotate = function(self, angle)
             return py.vector.new(self.x * math.cos(angle) - self.y * math.sin(angle), self.x * math.sin(angle) + self.y * math.cos(angle), self.z)
-        end
-    }
+        end,
+    },
 }
 
 setmetatable(py.vector, py.vector)

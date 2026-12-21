@@ -20,15 +20,15 @@ if mods["Rocket-Silo-Construction"] then
 
     if mods["pypetroleumhandling"] then
         RECIPE("rsc-excavation-site"):replace_ingredient("processing-unit", "advanced-circuit")
-        RECIPE("rsc-construction-stage2"):add_ingredient {type = "item", name = "small-parts-02", amount = 20}
-        RECIPE("rsc-construction-stage4"):add_ingredient {type = "item", name = "small-parts-02", amount = 10}
-        RECIPE("rsc-construction-stage5"):add_ingredient {type = "item", name = "small-parts-02", amount = 10}
-        RECIPE("rsc-construction-stage6"):remove_ingredient("processing-unit"):add_ingredient {type = "item", name = "small-parts-02", amount = 10}
+        RECIPE("rsc-construction-stage2"):add_ingredient{type = "item", name = "small-parts-02", amount = 20}
+        RECIPE("rsc-construction-stage4"):add_ingredient{type = "item", name = "small-parts-02", amount = 10}
+        RECIPE("rsc-construction-stage5"):add_ingredient{type = "item", name = "small-parts-02", amount = 10}
+        RECIPE("rsc-construction-stage6"):remove_ingredient("processing-unit"):add_ingredient{type = "item", name = "small-parts-02", amount = 10}
     end
 
     if mods["pyalternativeenergy"] then
-        RECIPE("rsc-construction-stage2"):add_ingredient {type = "item", name = "self-assembly-monolayer", amount = 5}
-        RECIPE("rsc-construction-stage4"):add_ingredient {type = "item", name = "self-assembly-monolayer", amount = 5}
-        RECIPE("rsc-construction-stage5"):add_ingredient {type = "item", name = "self-assembly-monolayer", amount = 5}
+        RECIPE("rsc-construction-stage2"):add_ingredient{type = "item", name = "self-assembly-monolayer", amount = 5}
+        RECIPE("rsc-construction-stage4"):add_ingredient{type = "item", name = "self-assembly-monolayer", amount = 5}
+        RECIPE("rsc-construction-stage5"):add_ingredient{type = "item", name = "self-assembly-monolayer", amount = 5}
     end
 end

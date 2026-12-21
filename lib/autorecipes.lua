@@ -54,7 +54,8 @@ py.autorecipes { -- is a function call can be many per file is the same as RECIP
  +,-,*,/: if an item with the same name exist in the mats above this recipe it will preform the set math operation on that amount useing the new value (i.e. old amount + new amount). if this is a new item being added it will perform the math operation on the default value of the item from the items table.
 R: will clear this entry from the ingredients/results table it is in
 numbers: sets amount to this value no matter what it was before
-]] --
+]]
+   --
 --if you use the icon part its set to want a size 64 icon right now. if you want to use the size 32 ones ill need to add icon size in because i cant detect the icons size in the code
 
 ---@generic V
@@ -248,8 +249,8 @@ end
 ---Provides an interface to quickly build tiered recipes. See recipes-auto-brains.lua for an example
 ---@param params {name:RecipeID,categories:RecipeCategoryID[],subgroup?:data.ItemSubGroupID,order?:data.Order,main_product?:string,crafting_speed?:double,allowed_module_categories?:[data.ModuleCategoryID],number_icons?:boolean,mats:[{name?:string,ingredients?:[data.IngredientPrototype],results?:[data.ProductPrototype],crafting_speed?:double,tech?:TechnologyID,icon?:data.FileName,icon_size?:integer,icons?:[data.IconData],main_product?:string}]}
 py.autorecipes = function(params)
-    local previous_ingredients = {}--[[@as data.IngredientPrototype[] ]]
-    local previous_results = {}--[[@as data.ProductPrototype[] ]]
+    local previous_ingredients = {} --[[@as data.IngredientPrototype[] ]]
+    local previous_results = {} --[[@as data.ProductPrototype[] ]]
 
     for _, tier in pairs(params.mats) do
         local fixed_ingredients, fixed_results = recipe_item_builder(tier.ingredients, tier.results, previous_ingredients, previous_results)
@@ -264,7 +265,7 @@ py.autorecipes = function(params)
 
         local recipe_name = tier.name or numbered_name
 
-        local recipe = RECIPE {
+        local recipe = RECIPE{
             type = "recipe",
             name = recipe_name,
             categories = params.categories,
@@ -278,8 +279,8 @@ py.autorecipes = function(params)
             icons = tier.icons,
             main_product = tier.main_product or params.main_product,
             allow_productivity = not table.any(params.categories, "slaughterhouse"),
-        }--[[@as data.RecipePrototype]]
-        if tier.tech then recipe:add_unlock(tier.tech--[[@as string]]) end
+        } --[[@as data.RecipePrototype]]
+        if tier.tech then recipe:add_unlock(tier.tech --[[@as string]]) end
         if params.number_icons then -- add numbers to farming recipes so that they're not identical
             if tier.name then error("can't use number_icons with individual recipe names") end
             if recipe_name == "arthurian-egg-incubation-01" then log("fucked up") end
@@ -289,10 +290,10 @@ py.autorecipes = function(params)
             end
             data.raw.recipe[recipe_name].icons = data.raw.recipe[recipe_name].icons or {}
             if #data.raw.recipe[recipe_name].icons == 0 then
-                local item_name = tier.main_product or params.main_product or tier.results--[[@cast -?]][1].name
-                local item = (data.raw.module[item_name] or data.raw.item[item_name])--[[@as data.ModulePrototype|data.ItemPrototype]]
+                local item_name = tier.main_product or params.main_product or tier.results --[[@cast -?]][1].name
+                local item = (data.raw.module[item_name] or data.raw.item[item_name]) --[[@as data.ModulePrototype|data.ItemPrototype]]
                 if not item.icon then
-                    data.raw.recipe[recipe_name].icons = table.array_combine(data.raw.recipe[recipe_name].icons, item.icons--[[@cast -?]])
+                    data.raw.recipe[recipe_name].icons = table.array_combine(data.raw.recipe[recipe_name].icons, item.icons --[[@cast -?]])
                 else
                     table.insert(
                         data.raw.recipe[recipe_name].icons,
@@ -300,7 +301,7 @@ py.autorecipes = function(params)
                     )
                 end
             end
-            local scale = (data.raw.recipe[recipe_name].icons[1]--[[@cast -?]].scale or .5) / 2
+            local scale = (data.raw.recipe[recipe_name].icons[1] --[[@cast -?]].scale or .5) / 2
             table.insert(
                 data.raw.recipe[recipe_name].icons,
                 {icon = "__pypostprocessing__/graphics/icons/" .. i .. ".png", scale = scale, shift = {36 * scale, 36 * scale}, floating = true}

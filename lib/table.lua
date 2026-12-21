@@ -170,7 +170,7 @@ end
 ---@return table<K,V>
 table.merge = function(...)
     local result = {}
-    for _, tbl in pairs {...} do
+    for _, tbl in pairs{...} do
         for k, v in pairs(tbl) do result[k] = v end
     end
     return result
@@ -182,7 +182,7 @@ end
 ---@return V[]
 table.array_combine = function(...)
     local result = {}
-    for _, tbl in pairs {...} do
+    for _, tbl in pairs{...} do
         for _, v in pairs(tbl) do result[#result + 1] = v end
     end
     return result
