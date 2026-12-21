@@ -28,7 +28,7 @@ if feature_flags.spoiling then
                 local spoil_result, spoil_chain, last_checked = find_base_spoil_result(spoiler, {})
                 if spoil_result then -- spoilage chain found, set accordingly
                     spoilage_chains[spoiler.name] = {result = spoil_result, chain = spoil_chain}
-                else           -- loop found, save for later
+                else                 -- loop found, save for later
                     spoilage_loops[spoiler.name] = {result = last_checked, chain = spoil_chain}
                 end
             end
