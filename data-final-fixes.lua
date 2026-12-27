@@ -388,8 +388,9 @@ end
 
 -- move barrels below everything else in intermediate tab
 -- https://github.com/pyanodon/pybugreports/issues/865
-data.raw["item-subgroup"]["fill-barrel"].order = "y"
-data.raw["item-subgroup"]["barrel"].order = "z"
+data.raw["item-subgroup"]["barrel"].order = "za-barrel"
+data.raw["item-subgroup"]["fill-barrel"].order = "zb-barrel-fill"
+data.raw["item-subgroup"]["empty-barrel"].order = "zc-barrel-emtpy"
 
 -- Move recipes to the end of the list in signal selection ui
 -- https://github.com/pyanodon/pypostprocessing/pull/67
